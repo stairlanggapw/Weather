@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-card: #0f1923;
+    --bg-inner: #151f2e;
+    --bg-surface: #1c2a3a;
+    --bg-surface-hover: #22334a;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56, 189, 248, 0.15);
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --text-1: #f0f4f8;
+    --text-2: #7a90a4;
+    --text-3: #3d5166;
+    --border: rgba(255, 255, 255, 0.06);
+    --radius: 24px;
+    --radius-sm: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #07101a url('assets/bg.jpg') center / cover no-repeat fixed;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 12, 22, 0.78);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 0;
+}
+
+.regular-txt {
+    color: var(--text-2);
+    font-weight: 400;
+}
+
+.main-container {
+    position: relative;
+    z-index: 1;
+    width: 360px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    overflow: hidden;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 20px 0;
+}
+
+.city-input {
+    flex: 1;
+    padding: 12px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-1);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.city-input::placeholder {
+    color: var(--text-3);
+}
+
+.city-input:focus {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.search-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+}
+
+.search-btn:hover {
+    opacity: 0.88;
+    transform: scale(1.05);
+}
+
+.search-btn:active {
+    transform: scale(0.96);
+}
+
+.search-btn .material-symbols-outlined {
+    color: #07101a;
+    font-size: 1.25rem;
+}
+
+.weather-info {
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.location-date-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.location .material-symbols-outlined {
+    font-size: 1rem;
+    color: var(--accent);
+}
+
+.country-txt {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-1);
+    letter-spacing: 0.01em;
+}
+
+.current-date-txt {
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+.weather-summary-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg-inner);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+}
+
+.weather-summary-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px var(--accent-glow));
+}
+
+.weather-summary-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.temp-txt {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-1);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.condition-txt {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.weather-conditions-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.condition-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+}
+
+.condition-item .material-symbols-outlined {
+    font-size: 1.3rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.condition-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.condition-info h5 {
+    font-size: 0.68rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.humidity-value,
+.wind-value {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+.forecast-items-container {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.forecast-item {
+    flex-shrink: 0;
+    min-width: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    scroll-snap-align: start;
+    transition: background 0.18s, border-color 0.18s, transform 0.2s;
+    cursor: default;
+}
+
+.forecast-item:hover {
+    background: var(--bg-surface-hover);
+    border-color: rgba(56, 189, 248, 0.25);
+    transform: translateY(-2px);
+}
+
+.forecast-item-dat {
+    font-size: 0.70rem;
+    letter-spacing: 0.02em;
+}
+
+.forecast-item-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.forecast-item-temp {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-1);
+}
+
+.section-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    padding: 44px 28px;
+}
+
+.section-message img {
+    width: 100px;
+    height: auto;
+    opacity: 0.55;
+    filter: grayscale(0.3);
+}
+
+.section-message h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-1);
+    letter-spacing: -0.01em;
+}
+
+.section-message h4 {
+    font-size: 0.80rem;
+    line-height: 1.6;
+    max-width: 200px;
+}
+
+@media (max-width: 380px) {
+    .main-container {
+        width: calc(100vw - 24px);
+    }
+
+    .temp-txt {
+        font-size: 2.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
